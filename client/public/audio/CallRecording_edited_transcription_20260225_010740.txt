@@ -1,0 +1,11 @@
+[00:00.0 - 00:05.0] Thanks for calling Reliable Air HVAC. This is Mark. How can I help you today?
+[00:05.0 - 00:11.0] Hi, Mark. I need to set up a maintenance appointment for my HVAC system. Can I book a slot for this week?
+[00:11.0 - 00:14.0] Sure. Let me pull up some appointment options.
+[00:14.0 - 00:22.0] For this week, I have openings on the 25th of February at 9 a.m., 11 a.m., or 1 p.m. Which one works for you?
+[00:22.0 - 00:26.0] I'll take 11 a.m. on the 25th. That works for me.
+[00:26.0 - 00:31.0] I see we have your email as olexumaii at gmail.com. Is that correct?
+[00:31.0 - 00:35.0] Yes, that's correct. You can send the confirmation there.
+[00:35.0 - 00:43.0] Perfect. You're all set for Wednesday, the 25th of February at 11 a.m., and we'll send the confirmation to olexumaii at gmail.com.
+[00:43.0 - 00:45.0] Do you need any help with anything else?
+[00:45.0 - 00:49.0] No, that's all set. I appreciate it. Thanks a lot.
+[00:49.0 - 00:53.0] Sounds good. Thanks for choosing Reliable Air HVAC. Take care.

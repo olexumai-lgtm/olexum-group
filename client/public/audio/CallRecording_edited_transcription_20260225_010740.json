@@ -1,0 +1,62 @@
+{
+  "duration": 53.5,
+  "language": "english",
+  "segments": [
+    {
+      "start": 0,
+      "end": 5,
+      "text": " Thanks for calling Reliable Air HVAC. This is Mark. How can I help you today?"
+    },
+    {
+      "start": 5,
+      "end": 11,
+      "text": " Hi, Mark. I need to set up a maintenance appointment for my HVAC system. Can I book a slot for this week?"
+    },
+    {
+      "start": 11,
+      "end": 14,
+      "text": " Sure. Let me pull up some appointment options."
+    },
+    {
+      "start": 14,
+      "end": 22,
+      "text": " For this week, I have openings on the 25th of February at 9 a.m., 11 a.m., or 1 p.m. Which one works for you?"
+    },
+    {
+      "start": 22,
+      "end": 26,
+      "text": " I'll take 11 a.m. on the 25th. That works for me."
+    },
+    {
+      "start": 26,
+      "end": 31,
+      "text": " I see we have your email as olexumaii at gmail.com. Is that correct?"
+    },
+    {
+      "start": 31,
+      "end": 35,
+      "text": " Yes, that's correct. You can send the confirmation there."
+    },
+    {
+      "start": 35,
+      "end": 43,
+      "text": " Perfect. You're all set for Wednesday, the 25th of February at 11 a.m., and we'll send the confirmation to olexumaii at gmail.com."
+    },
+    {
+      "start": 43,
+      "end": 45,
+      "text": " Do you need any help with anything else?"
+    },
+    {
+      "start": 45,
+      "end": 49,
+      "text": " No, that's all set. I appreciate it. Thanks a lot."
+    },
+    {
+      "start": 49,
+      "end": 53,
+      "text": " Sounds good. Thanks for choosing Reliable Air HVAC. Take care."
+    }
+  ],
+  "full_text": "Thanks for calling Reliable Air HVAC. This is Mark. How can I help you today? Hi, Mark. I need to set up a maintenance appointment for my HVAC system. Can I book a slot for this week? Sure. Let me pull up some appointment options. For this week, I have openings on the 25th of February at 9 a.m., 11 a.m., or 1 p.m. Which one works for you? I'll take 11 a.m. on the 25th. That works for me. I see we have your email as olexumaii at gmail.com. Is that correct? Yes, that's correct. You can send the confirmation there. Perfect. You're all set for Wednesday, the 25th of February at 11 a.m., and we'll send the confirmation to olexumaii at gmail.com. Do you need any help with anything else? No, that's all set. I appreciate it. Thanks a lot. Sounds good. Thanks for choosing Reliable Air HVAC. Take care."
+}
