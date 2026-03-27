@@ -49,7 +49,7 @@ export default function MiniROICalculator() {
           </div>
           <div>
             <div className="text-xs text-muted-foreground uppercase tracking-wider font-medium">Instant Insight</div>
-            <div className="text-white font-sans font-bold text-lg">Revenue Risk Calculator</div>
+            <div className="text-white font-sans font-bold text-lg">Lost Revenue Calculator</div>
           </div>
         </div>
 

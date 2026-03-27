@@ -4,8 +4,11 @@ import MiniROICalculator from "@/components/MiniROICalculator";
 import VoiceVault from "@/components/VoiceVault";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Mic, Calendar, Users, Phone } from "lucide-react";
+import { useState } from "react";
 
 export default function Home() {
+  const [billingAnnual, setBillingAnnual] = useState(true);
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -29,12 +32,12 @@ export default function Home() {
             </div>
             
             <h1 className="text-5xl md:text-7xl font-sans font-bold leading-tight text-white tracking-tight">
-              Capture Every <br />
-              Lead with <span className="text-primary whitespace-nowrap">Voice AI</span>
+              Your Complete <br />
+              <span className="text-primary whitespace-nowrap">Lead-to-Revenue</span> System
             </h1>
             
             <p className="text-xl text-gray-400 max-w-xl leading-relaxed">
-              Stop losing revenue to missed calls. Our AI Agents answer 24/7, qualify leads, and book appointments instantly.
+              Our AI-powered system captures inbound leads, qualifies them, books appointments, recovers no-shows, and requests reviews — all on autopilot.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -96,7 +99,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
               <h2 className="text-4xl md:text-5xl font-sans font-bold text-white mb-4 tracking-tight">
-                Intelligent <span className="text-primary">Solutions</span>
+                One System. Every <span className="text-primary">Touchpoint.</span>
               </h2>
               <p className="text-muted-foreground max-w-md">
                 Our AI systems are custom trained on your business knowledge to perform like your best employee, 24/7.
@@ -204,29 +207,75 @@ export default function Home() {
           </div>
 
           <div className="max-w-4xl mx-auto px-4">
-            <ChromeCard className="border-primary/30 shadow-[0_0_50px_-20px_rgba(59,130,246,0.3)]">
-              <div className="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-4 py-1.5 rounded-bl-lg font-sans tracking-wide">RECOMMENDED</div>
-              
+            {/* Billing Toggle */}
+            <div className="flex justify-center mb-8">
+              <div className="inline-flex items-center bg-white/5 border border-white/10 rounded-full p-1">
+                <button
+                  onClick={() => setBillingAnnual(false)}
+                  className={`px-5 py-2 rounded-full text-sm font-sans font-medium transition-all ${
+                    !billingAnnual
+                      ? "bg-white/10 text-white shadow-sm"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  Monthly
+                </button>
+                <button
+                  onClick={() => setBillingAnnual(true)}
+                  className={`px-5 py-2 rounded-full text-sm font-sans font-medium transition-all flex items-center gap-2 ${
+                    billingAnnual
+                      ? "bg-primary text-white shadow-sm"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  Annual
+                  <span className="bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide">RECOMMENDED</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="relative">
+              <span className="absolute -top-3.5 -right-3.5 z-10 text-[11px] font-sans font-bold text-white bg-primary px-3 py-1.5 rounded-[10px] tracking-wide uppercase whitespace-nowrap shadow-lg">14 Days Free</span>
+              <ChromeCard className="border-primary/30 shadow-[0_0_50px_-20px_rgba(59,130,246,0.3)]">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 p-4">
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-3xl font-sans font-bold text-white">Core System</h3>
+                    <div className="flex items-center gap-3">
+                      <h3 className="text-3xl font-sans font-bold text-white">Core System</h3>
+                      <span className="text-[10px] font-sans font-bold text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-full tracking-wide uppercase whitespace-nowrap">2-Week Free Trial</span>
+                    </div>
                     <p className="text-muted-foreground mt-2">Complete AI Receptionist Setup</p>
                   </div>
-                  
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-5xl font-sans font-bold text-white tracking-tight">$1,000</span>
-                    <span className="text-muted-foreground">Setup Fee</span>
-                  </div>
-                  
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-4xl font-sans font-bold text-primary tracking-tight">$600</span>
-                    <span className="text-muted-foreground">/ month retainer</span>
-                  </div>
-                  
-                  <p className="text-sm text-muted-foreground italic border-l border-white/20 pl-3">
-                    *Financing options available for qualified partners.
-                  </p>
+
+                  {billingAnnual ? (
+                    <>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-5xl font-sans font-bold text-white tracking-tight">$5,000</span>
+                        <span className="text-muted-foreground">/ year</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground">Paid upfront, all-inclusive — no separate setup fee.</p>
+                      <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-sans font-medium px-4 py-2 rounded-full">
+                        Save $3,200/yr vs monthly
+                      </div>
+                      <p className="text-sm text-muted-foreground italic border-l border-white/20 pl-3">
+                        *Financing options available for qualified partners.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-5xl font-sans font-bold text-white tracking-tight">$1,000</span>
+                        <span className="text-muted-foreground">Setup Fee</span>
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-4xl font-sans font-bold text-primary tracking-tight">$600</span>
+                        <span className="text-muted-foreground">/ month retainer</span>
+                      </div>
+                      <p className="text-sm text-muted-foreground italic border-l border-white/20 pl-3">
+                        *Financing options available for qualified partners.
+                      </p>
+                    </>
+                  )}
 
                   <Button className="w-full bg-white text-black hover:bg-gray-100 font-sans font-bold py-6 text-lg rounded-full shadow-lg hover:shadow-xl transition-all" asChild>
                     <a href="https://api.leadconnectorhq.com/widget/booking/g5Gko1Ht8zeUQB8XIAbg" target="_blank" rel="noopener noreferrer">
@@ -257,9 +306,10 @@ export default function Home() {
                 </div>
               </div>
             </ChromeCard>
-            
+            </div>
+
             <div className="mt-8 text-center">
-              <p className="text-muted-foreground">Need custom integrations or automations?</p>
+              <p className="text-muted-foreground">Need enterprise level integrations or automations?</p>
               <a href="mailto:olexumai@gmail.com" className="text-primary hover:text-white transition-colors border-b border-primary/50 hover:border-white pb-1 inline-block mt-2">Contact us for a custom quote</a>
             </div>
           </div>
@@ -280,12 +330,12 @@ export default function Home() {
               </div>
               
               <h2 className="text-4xl md:text-5xl font-sans font-bold text-white leading-tight tracking-tight">
-                The Cost of <br />
-                <span className="text-rose-500">Missed Calls</span>
+                The Cost of a <br />
+                <span className="text-rose-500">Broken Lead Pipeline</span>
               </h2>
               
               <p className="text-xl text-gray-400 max-w-lg leading-relaxed">
-                Every unanswered call is a potential client going to your competitor. See exactly how much revenue slips through the cracks every month.
+                Missed calls, slow follow-ups, no-show appointments, and zero reviews — every gap in your process is revenue walking out the door. See what it's actually costing you.
               </p>
               
               <div className="flex flex-col gap-4 border-l-2 border-white/10 pl-6 py-2">
