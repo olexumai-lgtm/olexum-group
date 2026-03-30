@@ -31,7 +31,7 @@ export default function Home() {
               Accepting New Partners for Q1
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-sans font-bold leading-tight text-white tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-sans font-bold leading-tight text-white tracking-tight">
               Your Complete <br />
               <span className="text-primary whitespace-nowrap">Lead-to-Revenue</span> System
             </h1>
@@ -284,7 +284,7 @@ export default function Home() {
                   </Button>
                 </div>
                 
-                <div className="space-y-4 border-l border-white/10 pl-0 md:pl-12 pt-8 md:pt-0 border-t md:border-t-0 mt-8 md:mt-0">
+                <div className="space-y-4 border-l-0 md:border-l border-white/10 pl-0 md:pl-12 pt-8 md:pt-0 border-t md:border-t-0 mt-8 md:mt-0">
                   <h4 className="font-sans font-bold text-white tracking-tight mb-4">System Capabilities:</h4>
                   
                   {[
@@ -317,7 +317,7 @@ export default function Home() {
       </section>
 
       {/* Cost of Inaction Section (Calculator) */}
-      <section className="py-24 relative bg-gradient-to-b from-black via-gray-900/20 to-black border-y border-white/5">
+      <section className="py-24 relative">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.05)_0%,transparent_70%)] pointer-events-none" />
         <div className="container relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
