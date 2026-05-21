@@ -113,7 +113,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="space-y-3">
               <img src="/OLEXUMLOGO.png" alt="Olexum Logo" className="h-8 w-auto object-contain opacity-80" />
               <p className="text-muted-foreground text-sm max-w-xs">
-                AI-powered lead generation and booking systems for service businesses.
+                Done-for-you ad management and lead generation for service businesses.
               </p>
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
                 <a href="tel:4079540281" className="flex items-center gap-1.5 hover:text-primary transition-colors">
