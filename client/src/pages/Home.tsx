@@ -1,7 +1,6 @@
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Phone, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { ArrowRight, Check, Phone } from "lucide-react";
 
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/g5Gko1Ht8zeUQB8XIAbg";
 
@@ -18,70 +17,39 @@ const testimonials = [
 ];
 
 function TestimonialCarousel() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-
-  const checkScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
-  };
-
-  useEffect(() => {
-    checkScroll();
-    const el = scrollRef.current;
-    if (el) el.addEventListener("scroll", checkScroll, { passive: true });
-    return () => el?.removeEventListener("scroll", checkScroll);
-  }, []);
-
-  const scroll = (dir: "left" | "right") => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const amount = el.clientWidth * 0.8;
-    el.scrollBy({ left: dir === "left" ? -amount : amount, behavior: "smooth" });
-  };
+  const doubled = [...testimonials, ...testimonials];
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <div
-        ref={scrollRef}
-        className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 -mx-4 px-4"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
+        className="flex gap-4 animate-scroll-testimonials"
+        style={{ width: "max-content" }}
       >
-        <style>{`[data-carousel]::-webkit-scrollbar { display: none; }`}</style>
-        {testimonials.map((t, i) => (
+        {doubled.map((t, i) => (
           <div
             key={i}
-            className="snap-start shrink-0 w-[300px] md:w-[340px] bg-card border border-border rounded-lg p-6 flex flex-col justify-between"
+            className="shrink-0 w-[280px] md:w-[320px] bg-card border border-border rounded-lg px-5 py-4 flex flex-col justify-between"
           >
-            <p className="text-foreground text-sm leading-relaxed mb-6 italic">"{t.quote}"</p>
+            <p className="text-foreground text-sm leading-relaxed mb-3 italic">"{t.quote}"</p>
             <div>
-              <p className="text-foreground font-sans font-semibold text-sm">{t.name}</p>
-              <p className="text-muted-foreground text-xs">{t.location}</p>
+              <p className="text-foreground font-sans font-semibold text-xs">{t.name}</p>
+              <p className="text-muted-foreground text-[11px]">{t.location}</p>
             </div>
           </div>
         ))}
       </div>
-
-      {/* Nav arrows */}
-      <div className="flex justify-center gap-3 mt-4">
-        <button
-          onClick={() => scroll("left")}
-          disabled={!canScrollLeft}
-          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors disabled:opacity-30 disabled:cursor-default"
-        >
-          <ChevronLeft className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          disabled={!canScrollRight}
-          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors disabled:opacity-30 disabled:cursor-default"
-        >
-          <ChevronRight className="w-4 h-4" />
-        </button>
-      </div>
+      <style>{`
+        @keyframes scroll-testimonials {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-scroll-testimonials {
+          animation: scroll-testimonials 40s linear infinite;
+        }
+        .animate-scroll-testimonials:hover {
+          animation-play-state: paused;
+        }
+      `}</style>
     </div>
   );
 }
@@ -167,16 +135,9 @@ export default function Home() {
       </section>
 
       {/* Testimonials Carousel */}
-      <section className="py-16 md:py-24 bg-secondary/40 border-y border-border">
-        <div className="container max-w-5xl">
-          <div className="text-center mb-10">
-            <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">What Our Partners Say</p>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight">
-              Real Results. Real Businesses.
-            </h2>
-          </div>
-          <TestimonialCarousel />
-        </div>
+      <section className="py-10 md:py-14 bg-secondary/40 border-y border-border overflow-hidden">
+        <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-5 text-center">What Our Partners Say</p>
+        <TestimonialCarousel />
       </section>
 
       {/* How It Works */}
