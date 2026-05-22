@@ -1,8 +1,90 @@
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Check, Phone, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/g5Gko1Ht8zeUQB8XIAbg";
+
+const testimonials = [
+  { quote: "34 leads in two weeks. We booked 9 consultations from those. This replaced everything we were doing before.", name: "Enchanted Med Spa", location: "FL" },
+  { quote: "We used to just post on Instagram and hope for the best. Now we're getting 15-20 solid leads a week without thinking about it.", name: "Cathedral Coffee", location: "GA" },
+  { quote: "First week live, our phone was ringing more than it had in months. Real people, ready to schedule.", name: "Hunter's Creek Animal Hospital", location: "FL" },
+  { quote: "They took over our ads and within a month our cost per lead dropped by half. We're closing more jobs than we can staff.", name: "Pemati Plumbing", location: "NY" },
+  { quote: "Went from spending $2,500/mo on another agency with nothing to show for it to actually seeing a return. Night and day.", name: "Boris Mechanical", location: "NY" },
+  { quote: "We didn't think Facebook ads would work for a bar. Turns out we just needed someone who knew what they were doing. Event bookings are up 40%.", name: "Daphne Bar & Grill", location: "OR" },
+  { quote: "The leads are legit. Not tire-kickers — people who actually show up to their appointments.", name: "Hashimoto Chiropractic", location: "CA" },
+  { quote: "We went from relying on word of mouth to having a real pipeline. Wish we started six months earlier.", name: "Flamingo Outdoor Systems", location: "FL" },
+  { quote: "First month we saw more new customer traffic than the entire previous quarter. The campaigns basically pay for themselves.", name: "Ivy Hill Boutique", location: "MO" },
+];
+
+function TestimonialCarousel() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  };
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (el) el.addEventListener("scroll", checkScroll, { passive: true });
+    return () => el?.removeEventListener("scroll", checkScroll);
+  }, []);
+
+  const scroll = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const amount = el.clientWidth * 0.8;
+    el.scrollBy({ left: dir === "left" ? -amount : amount, behavior: "smooth" });
+  };
+
+  return (
+    <div className="relative">
+      <div
+        ref={scrollRef}
+        className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 -mx-4 px-4"
+        style={{ scrollbarWidth: "none", msOverflowStyle: "none", WebkitOverflowScrolling: "touch" }}
+      >
+        <style>{`[data-carousel]::-webkit-scrollbar { display: none; }`}</style>
+        {testimonials.map((t, i) => (
+          <div
+            key={i}
+            className="snap-start shrink-0 w-[300px] md:w-[340px] bg-card border border-border rounded-lg p-6 flex flex-col justify-between"
+          >
+            <p className="text-foreground text-sm leading-relaxed mb-6 italic">"{t.quote}"</p>
+            <div>
+              <p className="text-foreground font-sans font-semibold text-sm">{t.name}</p>
+              <p className="text-muted-foreground text-xs">{t.location}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Nav arrows */}
+      <div className="flex justify-center gap-3 mt-4">
+        <button
+          onClick={() => scroll("left")}
+          disabled={!canScrollLeft}
+          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors disabled:opacity-30 disabled:cursor-default"
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button
+          onClick={() => scroll("right")}
+          disabled={!canScrollRight}
+          className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-foreground hover:bg-card transition-colors disabled:opacity-30 disabled:cursor-default"
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -84,13 +166,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonial 1 */}
-      <section className="py-14 md:py-18 bg-card border-y border-border">
-        <div className="container max-w-2xl text-center">
-          <blockquote className="text-lg md:text-xl text-foreground leading-relaxed italic">
-            "34 leads in two weeks. We booked 9 of them. This replaced everything we were doing before."
-          </blockquote>
-          <div className="mt-4 text-sm text-muted-foreground">— Sarah M.</div>
+      {/* Testimonials Carousel */}
+      <section className="py-16 md:py-24 bg-secondary/40 border-y border-border">
+        <div className="container max-w-5xl">
+          <div className="text-center mb-10">
+            <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">What Our Partners Say</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight">
+              Real Results. Real Businesses.
+            </h2>
+          </div>
+          <TestimonialCarousel />
         </div>
       </section>
 
@@ -121,16 +206,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Testimonial 2 */}
-      <section className="py-14 md:py-18">
-        <div className="container max-w-2xl text-center">
-          <blockquote className="text-lg md:text-xl text-foreground leading-relaxed italic">
-            "Went from spending $2,500/mo on a marketing agency to actually seeing a return. 47 leads first month, closed 11."
-          </blockquote>
-          <div className="mt-4 text-sm text-muted-foreground">— Marcus T.</div>
         </div>
       </section>
 
@@ -174,18 +249,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Testimonial 3 */}
-      <section className="py-14 md:py-18">
-        <div className="container max-w-2xl text-center">
-          <blockquote className="text-lg md:text-xl text-foreground leading-relaxed italic">
-            "The leads are legit. Real people, ready to book. Night and day compared to what we were getting on our own."
-          </blockquote>
-          <div className="mt-4 text-sm text-muted-foreground">— James R.</div>
-        </div>
-      </section>
-
       {/* Also Available */}
-      <section className="py-16 md:py-20 bg-card border-y border-border">
+      <section className="py-16 md:py-20">
         <div className="container max-w-3xl text-center">
           <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">Also Available</p>
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground tracking-tight mb-8">
@@ -197,23 +262,13 @@ export default function Home() {
               { title: "Automated Follow-Up", desc: "No-show recovery, reminders, and review requests." },
               { title: "CRM & Integrations", desc: "Full pipeline setup with your existing tools." },
             ].map((item, i) => (
-              <div key={i} className="bg-background border border-border rounded-lg p-5 text-left">
+              <div key={i} className="bg-card border border-border rounded-lg p-5 text-left">
                 <h3 className="text-sm font-serif font-bold text-foreground mb-1">{item.title}</h3>
                 <p className="text-muted-foreground text-xs leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
           <p className="text-muted-foreground text-sm mt-6">Ask about these during your strategy call.</p>
-        </div>
-      </section>
-
-      {/* Testimonial 4 */}
-      <section className="py-14 md:py-18">
-        <div className="container max-w-2xl text-center">
-          <blockquote className="text-lg md:text-xl text-foreground leading-relaxed italic">
-            "First week we got more inquiries than the previous two months combined. Wish we started sooner."
-          </blockquote>
-          <div className="mt-4 text-sm text-muted-foreground">— Diana K.</div>
         </div>
       </section>
 
@@ -226,7 +281,7 @@ export default function Home() {
               { q: "How is pricing structured?", a: "It depends on your business. We'll put together a plan that fits during the strategy call — could be per lead, monthly, or a hybrid. No one-size-fits-all." },
               { q: "What platforms do you run ads on?", a: "Facebook and Instagram. We build campaigns specifically for your audience on Meta's ad platform." },
               { q: "How fast can I be live?", a: "Most partners have campaigns running within 5-7 business days." },
-              { q: "What industries do you work with?", a: "Any service business that needs more leads: med spas, dental, HVAC, real estate, law firms, home services, solar, and more." },
+              { q: "What industries do you work with?", a: "Any service business that needs more leads: med spas, dental, HVAC, real estate, law firms, home services, restaurants, retail, and more." },
               { q: "Do I need to provide ad spend?", a: "Yes, ad spend is separate and paid directly to Meta. We'll recommend a budget based on your market during the call." },
             ].map((faq, i) => (
               <details key={i} className="group border border-border rounded-lg bg-background overflow-hidden">
