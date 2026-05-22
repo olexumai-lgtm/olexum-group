@@ -20,6 +20,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { name: "Services", path: "/#services" },
+    { name: "Partners", path: "/#partners" },
     { name: "Pricing", path: "/#pricing" },
   ];
 

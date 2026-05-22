@@ -1,6 +1,6 @@
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/g5Gko1Ht8zeUQB8XIAbg";
 
@@ -69,15 +69,10 @@ export default function Home() {
             Done-for-you Facebook and Instagram campaigns that put qualified leads in front of your business every single day. We handle everything — you just close.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
+          <div className="flex justify-center pt-2">
             <Button className="bg-primary text-primary-foreground hover:bg-primary/85 font-sans font-semibold px-8 py-6 text-lg rounded-full" asChild>
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                 Book a Strategy Call <ArrowRight className="w-5 h-5 ml-2" />
-              </a>
-            </Button>
-            <Button variant="outline" className="border-border text-foreground hover:bg-card font-sans px-8 py-6 text-lg rounded-full" asChild>
-              <a href="tel:+17207341044">
-                <Phone className="w-5 h-5 mr-2" /> Call Us
               </a>
             </Button>
           </div>
@@ -135,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Carousel */}
-      <section className="py-10 md:py-14 bg-secondary/40 border-y border-border overflow-hidden">
+      <section id="partners" className="py-10 md:py-14 bg-secondary/40 border-y border-border overflow-hidden">
         <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-5 text-center">What Our Partners Say</p>
         <TestimonialCarousel />
       </section>
