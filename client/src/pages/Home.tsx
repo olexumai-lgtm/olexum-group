@@ -85,23 +85,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Results */}
-      <section className="py-14 md:py-16 bg-card border-y border-border">
-        <div className="container max-w-4xl">
-          <div className="grid grid-cols-3 gap-6 text-center">
-            {[
-              { stat: "127+", label: "Leads generated last month" },
-              { stat: "$12", label: "Avg cost per qualified lead" },
-              { stat: "4.2x", label: "Avg return on ad spend" },
-            ].map((item, i) => (
-              <div key={i}>
-                <div className="text-3xl md:text-4xl font-serif font-bold text-foreground">{item.stat}</div>
-                <p className="text-muted-foreground text-xs md:text-sm mt-1">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* What You Get */}
       <section id="services" className="py-20 md:py-28">
