@@ -58,7 +58,7 @@ export default function Home() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="relative pt-40 pb-20 md:pt-48 md:pb-28">
+      <section className="relative pt-40 pb-16 md:pt-48 md:pb-20">
         <div className="container relative z-10 max-w-3xl text-center mx-auto space-y-8">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif font-bold leading-tight text-foreground tracking-tight">
             We Run Your Ads. <br />
@@ -85,9 +85,8 @@ export default function Home() {
         </div>
       </section>
 
-
       {/* What You Get */}
-      <section id="services" className="py-20 md:py-28">
+      <section id="services" className="py-16 md:py-24">
         <div className="container max-w-4xl">
           <div className="text-center mb-14">
             <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">What You Get</p>
@@ -119,7 +118,7 @@ export default function Home() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-24">
         <div className="container max-w-3xl">
           <div className="text-center mb-14">
             <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">How It Works</p>
@@ -149,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="py-20 md:py-28 bg-card border-y border-border">
+      <section id="pricing" className="py-16 md:py-24 bg-card border-y border-border">
         <div className="container max-w-2xl text-center">
           <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">Pricing</p>
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight mb-4">
@@ -189,7 +188,7 @@ export default function Home() {
       </section>
 
       {/* Also Available */}
-      <section className="py-16 md:py-20">
+      <section className="py-14 md:py-18">
         <div className="container max-w-3xl text-center">
           <p className="text-xs font-sans font-medium text-muted-foreground tracking-widest uppercase mb-3">Also Available</p>
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground tracking-tight mb-8">
@@ -212,7 +211,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 md:py-24 bg-card border-t border-border">
+      <section className="py-16 md:py-20 bg-card border-t border-border">
         <div className="container max-w-2xl">
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground tracking-tight text-center mb-10">Common Questions</h2>
           <div className="space-y-3">
@@ -238,7 +237,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-24">
         <div className="container max-w-2xl text-center space-y-6">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground tracking-tight">
             Ready for More Leads?
