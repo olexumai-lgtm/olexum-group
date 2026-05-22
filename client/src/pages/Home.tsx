@@ -5,15 +5,15 @@ import { ArrowRight, Check, Phone } from "lucide-react";
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/g5Gko1Ht8zeUQB8XIAbg";
 
 const testimonials = [
-  { quote: "34 leads in two weeks. We booked 9 consultations from those. This replaced everything we were doing before.", name: "Enchanted Med Spa", location: "FL" },
+  { quote: "We booked 9 consultations from one campaign. This replaced everything we were doing before.", name: "Enchanted Med Spa", location: "FL" },
   { quote: "We used to just post on Instagram and hope for the best. Now we're getting 15-20 solid leads a week without thinking about it.", name: "Cathedral Coffee", location: "GA" },
-  { quote: "First week live, our phone was ringing more than it had in months. Real people, ready to schedule.", name: "Hunter's Creek Animal Hospital", location: "FL" },
-  { quote: "They took over our ads and within a month our cost per lead dropped by half. We're closing more jobs than we can staff.", name: "Pemati Plumbing", location: "NY" },
+  { quote: "Our phone started ringing more than it had in months. Real people, ready to schedule.", name: "Hunter's Creek Animal Hospital", location: "FL" },
+  { quote: "They took over our ads and our cost per lead dropped by half. We're closing more jobs than we can staff.", name: "Pemati Plumbing", location: "NY" },
   { quote: "Went from spending $2,500/mo on another agency with nothing to show for it to actually seeing a return. Night and day.", name: "Boris Mechanical", location: "NY" },
   { quote: "We didn't think Facebook ads would work for a bar. Turns out we just needed someone who knew what they were doing. Event bookings are up 40%.", name: "Daphne Bar & Grill", location: "OR" },
-  { quote: "The leads are legit. Not tire-kickers — people who actually show up to their appointments.", name: "Hashimoto Chiropractic", location: "CA" },
-  { quote: "We went from relying on word of mouth to having a real pipeline. Wish we started six months earlier.", name: "Flamingo Outdoor Systems", location: "FL" },
-  { quote: "First month we saw more new customer traffic than the entire previous quarter. The campaigns basically pay for themselves.", name: "Ivy Hill Boutique", location: "MO" },
+  { quote: "The leads are legit. Real people who actually show up to their appointments.", name: "Hashimoto Chiropractic", location: "CA" },
+  { quote: "We went from relying on word of mouth to having a real pipeline. Wish we started sooner.", name: "Flamingo Outdoor Systems", location: "FL" },
+  { quote: "We saw more new customer traffic than the entire previous quarter. The campaigns basically pay for themselves.", name: "Ivy Hill Boutique", location: "MO" },
 ];
 
 function TestimonialCarousel() {
