@@ -38,7 +38,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <img
                 src="/OLEXUMLOGO.png"
                 alt="Olexum Logo"
-                className="h-12 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-20 md:h-28 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
           </Link>
